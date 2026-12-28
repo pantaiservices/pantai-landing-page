@@ -45,7 +45,7 @@
       "address": {"@type": "PostalAddress", "addressLocality": "Rio de Janeiro", "addressRegion": "RJ", "addressCountry": "BR"},
       "areaServed": ["Barra da Tijuca", "Recreio dos Bandeirantes", "Rio de Janeiro"],
       "url": "https://pantaiatelier.com.br/",
-      "sameAs": ["https://pantaibikinis.vercel.app/", "https://www.instagram.com/pantaibikinis/"],
+      "sameAs": ["https://www.pantaibikinis.com.br/", "https://www.instagram.com/pantaibikinis/"],
       "priceRange": "$$",
       "telephone": "+5521979735908",
       "openingHoursSpecification": {
@@ -88,7 +88,7 @@
                    class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg transition transform hover:-translate-y-1">
                     💬 Falar com Consultora no WhatsApp
                 </a>
-                <a href="https://pantaibikinis.vercel.app/"
+                <a href="https://www.pantaibikinis.com.br/"
                    onclick="if (typeof gtag === 'function') { gtag('event', 'click_loja', { 'event_category': 'navegacao', 'event_label': 'hero_pantai_bikinis' }); }"
                    class="inline-block bg-white hover:bg-teal-50 text-teal-700 font-bold text-lg px-8 py-4 rounded-full shadow-lg transition transform hover:-translate-y-1">
                     👙 Ver biquínis e fitness
@@ -286,7 +286,7 @@
                 <h2 class="text-2xl md:text-3xl font-bold mb-2">Loja de biquínis na Barra da Tijuca, Rio de Janeiro</h2>
                 <p class="text-teal-100">Catálogo de moda praia e fitness da Pantai Bikinis, com ajuste sob medida se precisar.</p>
             </div>
-            <a href="https://pantaibikinis.vercel.app/"
+            <a href="https://www.pantaibikinis.com.br/"
                onclick="if (typeof gtag === 'function') { gtag('event', 'click_loja', { 'event_category': 'navegacao', 'event_label': 'secao_loja_pantai_bikinis' }); }"
                class="shrink-0 inline-block bg-white hover:bg-teal-50 text-teal-700 font-bold px-6 py-3 rounded-full shadow-lg transition transform hover:-translate-y-1">
                 Ver o catálogo
@@ -300,7 +300,7 @@
             <h2 class="text-3xl md:text-4xl font-bold mb-2 text-slate-800">O que Nossas Clientes Dizem</h2>
             <p class="text-slate-600 mb-10">A satisfação e o caimento perfeito são a nossa marca registrada.</p>
             
-            <div class="relative overflow-hidden flex flex-col items-center justify-center">
+            <div id="depoimentosContainer" class="relative overflow-hidden flex flex-col items-center justify-center">
                 
                 <!-- Depoimento 1: Camila Sampaio -->
                 <div class="dep-slide transition-all duration-500 absolute w-full px-4 md:px-6 opacity-100 translate-x-0 relative static">
@@ -543,7 +543,7 @@
             <ul class="text-sm text-slate-700 space-y-2 mb-6">
                 <li>✔ Ajuste de largura e altura em calcinhas de biquíni</li>
                 <li>✔ Aperto nas alças e reestruturação de top/sutiã</li>
-                <li>✔ Uso de linhas e elásticos próprios.</li>
+                <li>✔ Uso de linhas e elásticos próprios para água e cloro</li>
                 <li>✔ Acabamento invisível e costura flexível</li>
             </ul>
             <div class="flex justify-end gap-3">
@@ -587,7 +587,7 @@
                 <i class="fab fa-instagram"></i>
             </a>
         </div>
-        <p class="mb-3"><a href="https://pantaibikinis.vercel.app/" class="text-teal-300 hover:text-white font-semibold transition">Pantai Bikinis — ver catálogo de biquínis e fitness</a></p>
+        <p class="mb-3"><a href="https://www.pantaibikinis.com.br/" class="text-teal-300 hover:text-white font-semibold transition">Pantai Bikinis — ver catálogo de biquínis e fitness</a></p>
         <p>&copy; 2026 Pantai Consertos e Ajustes de Roupas. Todos os direitos reservados.</p>
     </footer>
     
@@ -621,8 +621,8 @@
         }
 
         let currentSlide = 0;
-        const slides = document.querySelectorAll('.dep-slide');
-        const dots = document.querySelectorAll('#dotsContainer span');
+        let slides = document.querySelectorAll('.dep-slide');
+        let dots = document.querySelectorAll('#dotsContainer span');
 
         function mostrarSlide(index) {
             slides.forEach((slide, i) => {
@@ -660,6 +660,14 @@
             }
             mostrarSlide(currentSlide);
         }
+
+
+        // Avaliações dinâmicas: cole aqui o link CSV publicado da planilha do Google.
+        // Planilha com colunas: nome, avaliacao, nota, servico, exibir (sim/nao)
+        const URL_PLANILHA_AVALIACOES = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQibdXH22W8X_uOcHmDT4TKdoDO8_A8YWg0cYek0p8MWHgnym4hJxlShFJoqNBzH4bhQKmd3HIGAkPJ/pub?gid=484194420&single=true&output=csv";
+        function parseCSV(texto){const linhas=[];let linha=[],campo='',aspas=false;for(let i=0;i<texto.length;i++){const c=texto[i],n=texto[i+1];if(aspas){if(c=='"'&&n=='"'){campo+='"';i++;}else if(c=='"'){aspas=false;}else campo+=c;}else if(c=='"'){aspas=true;}else if(c==','){linha.push(campo);campo='';}else if(c=='\n'){linha.push(campo);linhas.push(linha);linha=[];campo='';}else if(c!='\r'){campo+=c;}}if(campo||linha.length){linha.push(campo);linhas.push(linha);}return linhas;}
+        async function carregarAvaliacoes(){if(!URL_PLANILHA_AVALIACOES)return;try{const r=await fetch(URL_PLANILHA_AVALIACOES);if(!r.ok)return;const linhas=parseCSV(await r.text());const cab=linhas[0].map(x=>x.trim().toLowerCase());const idx=n=>cab.indexOf(n);const itens=linhas.slice(1).map(l=>({nome:l[idx('nome')],texto:l[idx('avaliacao')],nota:parseInt(l[idx('nota')])||5,servico:l[idx('servico')]||'',exibir:(l[idx('exibir')]||'sim').trim().toLowerCase()})).filter(x=>x.nome&&x.texto&&x.exibir!=='nao'&&x.exibir!=='não');if(!itens.length)return;const cont=document.getElementById('depoimentosContainer');cont.innerHTML='';itens.forEach((x,i)=>{const d=document.createElement('div');d.className='dep-slide transition-all duration-500 w-full px-4 md:px-6 '+(i===0?'opacity-100 translate-x-0 relative':'opacity-0 translate-x-full absolute inset-0');const estrelas='★'.repeat(Math.min(5,Math.max(1,x.nota)));d.innerHTML='<div class="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-slate-100 text-center"><div class="text-amber-400 tracking-widest mb-3">'+estrelas+'</div><p class="text-sm md:text-base text-slate-600 italic mb-4 leading-relaxed"></p><span class="text-sm font-bold text-teal-700"></span></div>';d.querySelector('p').textContent='"'+x.texto+'"';d.querySelector('span').textContent='— '+x.nome+(x.servico?' · '+x.servico:'');cont.appendChild(d);});const dc=document.getElementById('dotsContainer');dc.innerHTML='';itens.forEach((_,i)=>{const sp=document.createElement('span');sp.className='w-3 h-3 rounded-full transition-all '+(i===0?'bg-teal-600':'bg-teal-200');dc.appendChild(sp);});slides=document.querySelectorAll('.dep-slide');dots=document.querySelectorAll('#dotsContainer span');currentSlide=0;mostrarSlide(0);}catch(e){}}
+        carregarAvaliacoes();
 
         setInterval(() => {
             mudarSlide(1);
